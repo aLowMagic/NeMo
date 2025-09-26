@@ -354,7 +354,8 @@ class PerfEnvPlugin(run.Plugin):
             [
                 "\n# Command 0: enable vboost\n\n",
                 "srun",
-                f"--ntasks={nodes}",
+                f"--nodes={nodes}",
+                "--ntasks-per-node=1",
                 "--output",
                 os.path.join(job_dir, "vboost.out"),
                 "--error",
